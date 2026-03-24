@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "FocusGuard",
+  "version": "1.0",
+  "description": "Stops you from doomscrolling social media.",
+  "permissions": ["tabs", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/",
+        "*://www.instagram.com/",
+        "*://www.facebook.com/"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
